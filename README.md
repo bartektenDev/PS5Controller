@@ -1,5 +1,12 @@
 # PS5Controller
 
+- [iPhone version](#iphone-version-original), the original by @mrcreator1
+- [Android version](#android-version), by Chokalp
+
+---
+
+# iPhone version (original)
+
 An all-in-one iPhone tool for a jailbroken PS5: send payloads, run them in order, browse files, control the fan, use your phone as a controller, and install handy packages.
 
 Developed by [@mrcreator1](https://x.com/mrcreator1)
@@ -92,11 +99,117 @@ Videos change often, so here are YouTube searches that show the newest tutorials
 
 ## Bundled packages
 
-Payload Manager, kstuff 1.15, FTP Server, ShadowMount+, PS5 Upload, BFpilot, Remote Service, Ghosttooth, GTA 6 Mods Loader, AirPlay, LiveShell and the YouTube mod (ytps5). They live in `PS5Controller/extras/` and belong to their respective authors.
+Payload Manager, kstuff-ng 1.04, FTP Server, ShadowMount+, PS5 Upload, BFpilot, Remote Service, Ghosttooth, GTA 6 Mods Loader, AirPlay, LiveShell and the YouTube mod (ytps5). They live in `PS5Controller/extras/` and belong to their respective authors.
 
 ## Build
 
 Open `PS5Controller.xcodeproj` in Xcode (iOS 26.5 or newer), choose your own signing team and bundle identifier, and run it on your iPhone.
+
+---
+
+# Android version
+
+Android version by [Chokalp](https://github.com/Chokalp), a port of the iPhone app (Android 10 or newer). Tested on a OnePlus 12 (Android 13) with a PS5 on firmware 11.60. Other phones and firmware versions are untested.
+
+## Video demo
+
+[Watch the Android app in action](https://photos.app.goo.gl/iLiUkkGdqsieuYef9).
+
+## Install
+
+1. On your phone, download **ps5controller-android-1.0.1.apk** from the [1.0.1 release](https://github.com/Chokalp/PS5Controller/releases/tag/v1.0.1).
+2. Open the file. When Android asks, allow your browser to install apps, then tap **Install**.
+3. Open **PS5 Controller**.
+
+## Before you open the app
+
+1. Jailbreak your PS5 and **launch elfldr.elf**. Do this again after every reboot.
+2. Put the phone and the PS5 on the same Wi-Fi.
+3. In the app, open **Scan** and pick your PS5.
+
+kstuff-ng is normally already loaded on a jailbroken console: do not send it a second time on the same boot.
+
+## FTP and Fan Control
+
+- **FTP:** send **FTP Server** from Packages.
+- **Fan:** send **PS5 Upload** from Packages, then on the PS5 open PS5 Upload → Settings → turn on **Allow other devices on the network** (only on a network you trust). Also send **FTP Server**: the app backs up your fan setting before any change. The fan is real hardware: try a slightly cooler target first.
+
+## Differences from the iPhone app
+
+- A green **Sent** button in Packages shows what the app has already sent.
+- The Autoloader can also add the payloads that come with the app.
+- Replacing a file over FTP keeps the old file if the upload fails. The PS5 needs room for both.
+- Copy, Duplicate and Download are refused when the phone does not have enough free space.
+- The fan's original setting is read back before it is kept, and the newest 20 dated backups are kept.
+
+## Build the APK yourself
+
+You need JDK 17 and the Android SDK (platform 37.1).
+
+```
+cd android
+./gradlew :protocol:test assembleDebug
+```
+
+## Run the unit tests
+
+```
+cd android
+./gradlew :protocol:test
+```
+
+You need JDK 17 and the Android SDK. No phone or PS5 is needed. The HTML report is in `android/protocol/build/reports/tests/test/index.html`.
+
+GitHub Actions runs the tests and builds the APK on each push and pull request that changes `android/` ([workflow](.github/workflows/android-tests.yml)).
+
+## Run the CI
+
+- It starts by itself when you push a change in `android/`, or open a pull request with one. It runs the tests, then builds the APK.
+- To run it again, open the **Actions** tab, click a run, then **Re-run all jobs**.
+- In a new fork, enable workflows in the **Actions** tab first.
+
+## Publish a release
+
+### 1. Create the signing key (once only)
+
+Skip this if you already have `~/.android/debug.keystore`: phones only accept an update signed with the same key. Back the file up, and never commit it.
+
+```
+mkdir -p ~/.android
+keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android \
+  -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+```
+
+The workflow only publishes APKs signed with the key of the existing releases. With a new key, put its SHA-256 fingerprint (lower case, no colons) in the signature check of [the workflow](.github/workflows/android-tests.yml):
+
+```
+keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256:
+```
+
+The workflow also publishes only in `Chokalp/PS5Controller`. In another fork, change that name too.
+
+### 2. Add the key to GitHub (once only)
+
+Print the key as text (on macOS, use `base64 -i` instead of `base64 -w0`):
+
+```
+base64 -w0 ~/.android/debug.keystore
+```
+
+In **Settings → Secrets and variables → Actions**, create a secret named `ANDROID_KEYSTORE_BASE64` and paste the text. Do not share it anywhere else.
+
+### 3. Release
+
+Raise `versionCode` and `versionName` in `android/app/build.gradle.kts`, commit, then push a tag that matches `versionName`:
+
+```
+git tag v1.0.2
+git push <remote> android v1.0.2
+```
+
+GitHub Actions tests, builds, signs and publishes the release. Then update the download link under **Install**.
+
+---
 
 ## Notes
 

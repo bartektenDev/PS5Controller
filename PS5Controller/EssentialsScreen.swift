@@ -18,7 +18,7 @@ struct Package: Identifiable {
     static let essential: [Package] = [
         Package(file: "pldmgr_v0.6.6", name: "Payload Manager 0.6.6",
                 detail: "Manage and launch payloads from a web page.", symbol: "square.stack.3d.up.fill"),
-        Package(file: "kstuff-1.15-dr-test3-stable", name: "kstuff 1.15",
+        Package(file: "kstuff-ng-1.04", name: "kstuff-ng 1.04",
                 detail: "Kernel patches that many homebrew apps need.", symbol: "cpu.fill"),
         Package(file: "ftpsrv-ps5", name: "FTP Server",
                 detail: "Browse the PS5's files. Used by the FTP screen.", symbol: "folder.fill"),
