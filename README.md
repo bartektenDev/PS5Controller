@@ -92,7 +92,47 @@ Videos change often, so here are YouTube searches that show the newest tutorials
 
 ## Bundled packages
 
-Payload Manager, kstuff 1.15, FTP Server, ShadowMount+, PS5 Upload, BFpilot, Remote Service, Ghosttooth, GTA 6 Mods Loader, AirPlay, LiveShell and the YouTube mod (ytps5). They live in `PS5Controller/extras/` and belong to their respective authors.
+Payload Manager, kstuff-ng 1.04, FTP Server, ShadowMount+, PS5 Upload, BFpilot, Remote Service, Ghosttooth, GTA 6 Mods Loader, AirPlay, LiveShell and the YouTube mod (ytps5). They live in `PS5Controller/extras/` and belong to their respective authors.
+
+## Android
+
+Android version by [Chokalp](https://github.com/Chokalp), a port of the iPhone app (Android 10 or newer). Tested on a OnePlus 12 (Android 13) with a PS5 on firmware 11.60. Other phones and firmware versions are untested.
+
+### Install
+
+1. On your phone, download **ps5controller-android-1.0.0.apk** from the [1.0.0 release](https://github.com/Chokalp/PS5Controller/releases/tag/v1.0.0).
+2. Open the file. When Android asks, allow your browser to install apps, then tap **Install**.
+3. Open **PS5 Controller**.
+
+### Before you open the app
+
+1. Jailbreak your PS5 and **launch elfldr** (port 9021). Do this again after every reboot.
+2. Put the phone and the PS5 on the same Wi-Fi.
+3. In the app, open **Scan** and pick your PS5.
+
+kstuff-ng is normally already loaded on a jailbroken console: do not send it a second time on the same boot.
+
+### FTP and Fan Control
+
+- **FTP:** send **FTP Server** from Packages.
+- **Fan:** send **PS5 Upload** from Packages, then on the PS5 open PS5 Upload → Settings → turn on **Allow other devices on the network** (only on a network you trust). Also send **FTP Server**: the app backs up your fan setting before any change. The fan is real hardware: try a slightly cooler target first.
+
+### Differences from the iPhone app
+
+- A green **Sent** button in Packages shows what the app has already sent.
+- The Autoloader can also add the payloads that come with the app.
+- Replacing a file over FTP keeps the old file if the upload fails. The PS5 needs room for both.
+- Copy, Duplicate and Download are refused when the phone does not have enough free space.
+- The fan's original setting is read back before it is kept, and the newest 20 dated backups are kept.
+
+### Build the APK yourself
+
+You need JDK 17 and the Android SDK (platform 37.1).
+
+```
+cd android
+./gradlew :protocol:test assembleDebug
+```
 
 ## Build
 
